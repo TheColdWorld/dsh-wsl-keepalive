@@ -1,12 +1,12 @@
 {
   "name": "dsh-wsl-keepalive",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Multi-distro WSL keep-alive switch for the DeepSeek Harness Web sidebar.",
   "type": "module",
   "packageManager": "pnpm@11.28.5",
   "engines": {
-    "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
   },
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -21,7 +21,7 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml",
-      "platforms": ["linux", "win32"]
+      "platforms": ["linux", "wsl", "win32"]
     },
     "client": {
       "platform": "web",
@@ -50,40 +50,40 @@
   "bugs": { "url": "https://github.com/TheColdWorld/dsh-wsl-keepalive/issues" },
   "author": { "name": "TheColdWorld", "url": "https://github.com/TheColdWorld" },
   "dependencies": {
-    "@deepseek-ai/schemastery": "^3.19.0"
+    "@deepseek-ai/schemastery": "~3.20.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-client-ui-settings":">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-client-connection": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-locale": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-store": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-renderer": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-sidebar": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.2-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-settings": ">=0.2.2-rc.1 <0.3.0-0"
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-client-connection": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-locale": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-store": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-renderer": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-sidebar": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.3.0-rc.1 <0.4.0-0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-client-connection": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-locale": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-store": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-primitives": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-sidebar": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-client-ui-settings":"^0.2.2-rc.1",
-    "@deepseek-ai/dsh-settings": "^0.2.2-rc.1",
-    "@deepseek-ai/schemastery": "^3.19.0",
-    "@types/node": "^22.20.0",
-    "@types/react": "~18.3.1",
-    "@types/react-dom": "~18.3.0",
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-client-connection": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-locale": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-store": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-settings": "^0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "~3.20.0",
+    "@types/node": "^22.20.1",
+    "@types/react": "~19.3.2",
+    "@types/react-dom": "~19.3.0",
     "lightningcss": "^1.33.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsdown": "^0.22.2",
     "typescript": "^6.0.3"
   }

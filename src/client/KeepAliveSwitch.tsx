@@ -6,8 +6,8 @@
  */
 
 import { useCallback, useEffect, useState } from 'react'
-import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import { Tooltip } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { SidebarFooterActionOwnerProps } from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { tooltipLines } from './tooltip.ts'
 import { getStatus, setEnabled, RequestError, type KeepAliveStatus } from './transport.ts'

@@ -5,7 +5,7 @@ Rules for agent contributors to this repository. Applies to the whole repo.
 ## Project shape
 
 - dsh-wsl-keepalive is an unofficial DSH Web plugin for WSL and Windows hosts only.
-- The bundle declares `dsh.bundle.platforms: ["linux", "win32"]`. DSH only accepts Node platform names, so `"wsl"` is rejected and makes DSH skip the bundle. WSL and plain Linux share `linux`; the split is runtime-only: plain Linux selects the fail-closed unsupported host, the Client treats that status as absent (no sidebar switch, configuration page only shows the unsupported-environment notice), and no keep-alive service starts.
+- The bundle declares `dsh.bundle.platforms: ["linux", "wsl", "win32"]`. DSH 0.3.0 accepts Node platform names plus the virtual `wsl` token, which it resolves with its own WSL detection. `linux` stays in the list so a plain Linux host still loads the bundle: the split remains runtime-only, and plain Linux selects the fail-closed unsupported host, the Client treats that status as absent (no sidebar switch, configuration page only shows the unsupported-environment notice), and no keep-alive service starts. An explicit `wsl` platform selects the WSL service directly; on `linux` the Host still runs `isWsl()` and uses the WSL service only when WSL markers are present. Node's `process.platform` never reports `wsl`.
 - One Cordis row mounts a Host half (src/) and a Client half (src/client/).
 - The Client half registers a compact switch in sidebar.footer.action and a configuration page in plugins.row.config.
 - The Host half owns the host-selected keep-alive service, multi-distro process lifecycle, and Connection exact Fetch routes.
@@ -64,6 +64,10 @@ Rules for agent contributors to this repository. Applies to the whole repo.
     `packageManager` in `package.json`. If they differ, replace the workflow
     value with the `package.json` version; the manifest is the only source of
     truth.
+15. Client CSS ships through the module registration's `meta().stylesheets`,
+    keyed by its package-relative path (`src/client/keepalive.module.css`).
+    The factory must not create or append `<style>` nodes; the DSH renderer
+    installs and removes the stylesheet with the module record.
 
 ## Tooltip contract
 
@@ -91,7 +95,7 @@ Rules for agent contributors to this repository. Applies to the whole repo.
     pnpm build
     pnpm pack
 
-Run tests with Node 22.19+ or 24+. Never test with the 3080 production instance; use an isolated DSH_HOME and port 3099. The isolated check should mount the linked plugin, authenticate with the printed token cookie, and exercise `/api/wsl-keepalive/status`, `/set`, and `/validate`.
+Run tests with Node 24.22.3+ or 26.13.1+. Never test with the 3080 production instance; use an isolated DSH_HOME and port 3099. The isolated check should mount the linked plugin, authenticate with the printed token cookie, and exercise `/api/wsl-keepalive/status`, `/set`, and `/validate`.
 
 ## File map
 
@@ -112,9 +116,9 @@ Run tests with Node 22.19+ or 24+. Never test with the 3080 production instance;
 | src/hosts/wsl.ts | WSL host: isWsl host detector, WSL_DISTRO_NAME then wslpath UNC, binfmt -> socket -> probe, POSIX paths |
 | src/hosts/windows.ts | Windows host: '*' default distro, Windows paths, SystemRoot cwd |
 | src/hosts/unsupported.ts | Fail-closed placeholder for other hosts |
-| src/hosts/index.ts | createHostService(platform) |
+| src/hosts/index.ts | createHostService: explicit wsl, linux WSL detection, win32 |
 | src/client/index.ts | locale, sidebar.footer.action, plugins.row.config |
 | src/client/KeepAliveSwitch.tsx | Compact switch and tooltip |
 | src/client/ConfigPage.tsx | Target editor, uniqueness, global wsl.exe path |
 | src/client/tooltip.ts | Pure tooltip line builder |
-| tsdown.config.ts | Host ESM + lazy-CJS client build |
+| tsdown.config.ts | Host ESM + lazy-CJS client build; CSS Modules emitted as `meta.stylesheets` |

@@ -39,12 +39,12 @@
   不一致时覆写标准内容、chmod 700、记录日志并再次比较后才启动；
   日志会带上被篡改文件的原文（JSON 转义、按长度截断）；
   不依赖 sha256sum/cut 等额外工具。
-- bundle 声明 `dsh.bundle.platforms: ["linux", "win32"]`（DSH 只接受 Node 平台名，写 `"wsl"` 会被判为非法并跳过整个 bundle）。WSL 与纯 Linux 同为 `linux`，由运行期区分：纯 Linux 上 Host 为不支持状态，不注册侧边栏开关、不启动保活服务，配置页只显示“不支持的环境”；不支持该字段的旧版 DSH 同样按不支持状态处理。
+- bundle 声明 `dsh.bundle.platforms: ["linux", "wsl", "win32"]`。DSH 0.3.0 既接受 Node 平台名，也接受虚拟平台 `wsl` 并用自身的 WSL 检测解析它。`linux` 仍保留在列表里，因此纯 Linux 也会加载 bundle，再由运行期区分：纯 Linux 上 Host 为不支持状态，不注册侧边栏开关、不启动保活服务，配置页只显示“不支持的环境”。Host 平台显式为 `wsl` 时直接使用 WSL 服务；`linux` 下仍用 `isWsl()` 判断，只有带 WSL 标记时才使用 WSL 服务。Node 的 `process.platform` 永远不会返回 `wsl`。
 
 ## 要求
 
-- DSH >= 0.2.2-rc.1 < 0.3.0
-- Node.js ^22.19.0 或 >= 24
+- DSH >= 0.3.0-rc.1 < 0.4.0
+- Node.js ^24.22.3 或 >= 26.13.1
 - WSL 宿主：能执行 wsl.exe 的 WSL 环境；Windows 宿主：以原生 Node 运行 DSH，并能调用 wsl.exe
 - 目标发行版有 POSIX sh、sleep、kill、cat、chmod、grep、tr
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0
+
+- Port to DSH 0.3.0-rc.1. `engines.dsh` is now `>=0.3.0-rc.1 <0.4.0-0`;
+  the previous range excluded 0.3.0 and made DSH skip the whole bundle.
+- Sync the client ecosystem with DSH 0.3.0: React 19.3.1 (`@types/react`
+  19.3.2), cordis 4.2, and schemastery 3.20. The client half imports the
+  0.3.0 `/client` entries and declares `LocaleNamespaceMap` there.
+- Require Node `^24.22.3 || >=26.13.1`, matching the DSH 0.3.0 CLI.
+- Declare `dsh.bundle.platforms: ["linux", "wsl", "win32"]`. DSH 0.3.0
+  accepts the virtual `wsl` platform token. An explicit `wsl` platform
+  selects the WSL service directly; `linux` still runs the WSL marker
+  check, so plain Linux keeps the fail-closed unsupported host.
+- Deliver the Client stylesheet through the module registration's
+  `meta().stylesheets` instead of inserting a `<style data-plugin-css>`
+  tag from the factory. The renderer now installs it as
+  `<style data-plugin="dsh-wsl-keepalive" data-path="src/client/keepalive.module.css">`
+  and removes it when the plugin is disabled or replaced, so styles no longer
+  linger until a page reload.
+
 ## 0.3.3
 
 - Declare `dsh.bundle.platforms: ["linux", "win32"]`. DSH validates the field

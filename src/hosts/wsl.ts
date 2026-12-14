@@ -36,9 +36,11 @@ export interface WslEnvironmentFacts {
 /**
  * Identify a Linux process running under Windows Subsystem for Linux. WSL
  * always exports at least one marker, and a WSL2 kernel release carries
- * `microsoft`; plain Linux matches neither. The bundle declares `wsl` as its
- * supported platform, so this is also the guard that keeps the plugin from
- * loading on an ordinary Linux host.
+ * `microsoft`; plain Linux matches neither.
+ *
+ * The bundle admits `linux`, `wsl`, and `win32`. An explicit `wsl` Host
+ * platform selects this service directly, while `linux` uses this test to
+ * separate WSL from an ordinary Linux host, which stays unsupported.
  * @param facts - injectable process and kernel facts for tests.
  * @returns true only for a Linux host with WSL markers.
  */

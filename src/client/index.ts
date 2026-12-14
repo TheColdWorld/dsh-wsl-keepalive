@@ -5,7 +5,7 @@
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
@@ -15,7 +15,7 @@ import { ConfigPage } from './ConfigPage.tsx'
 import { KeepAliveSwitch } from './KeepAliveSwitch.tsx'
 import { en, zh, type KeepAliveKey } from './i18n.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'wsl-keepalive': KeepAliveKey
   }

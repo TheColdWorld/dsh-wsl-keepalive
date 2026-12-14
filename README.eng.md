@@ -42,12 +42,12 @@ Adds one compact switch below the balance card in the DSH Web sidebar to start o
   and compares again before starting; the log includes the original text of
   the tampered file (JSON-escaped and length-bounded). It does not depend on
   extra tools such as sha256sum/cut.
-- The bundle declares `dsh.bundle.platforms: ["linux", "win32"]`. DSH only accepts Node platform names, so `"wsl"` is invalid and makes DSH skip the bundle. WSL and plain Linux share `linux` and are told apart at runtime: on plain Linux the Host is unsupported, no sidebar switch is registered, no keep-alive service starts, and the configuration page only says “Unsupported environment”. Older DSH versions that ignore the field behave the same way.
+- The bundle declares `dsh.bundle.platforms: ["linux", "wsl", "win32"]`. DSH 0.3.0 accepts Node platform names plus the virtual `wsl` token, which it resolves with its own WSL detection. `linux` stays in the list so a plain Linux host still loads the bundle and is told apart at runtime: on plain Linux the Host is unsupported, no sidebar switch is registered, no keep-alive service starts, and the configuration page only says “Unsupported environment”. An explicit `wsl` Host platform uses the WSL service directly; on `linux` the Host still runs `isWsl()` and uses the WSL service only when WSL markers are present. Node's `process.platform` never reports `wsl`.
 
 ## Requirements
 
-- DSH >= 0.2.2-rc.1 < 0.3.0
-- Node.js ^22.19.0 or >= 24
+- DSH >= 0.3.0-rc.1 < 0.4.0
+- Node.js ^24.22.3 or >= 26.13.1
 - WSL host: a WSL environment where wsl.exe can run; Windows host: DSH runs on native Node and can invoke wsl.exe
 - POSIX sh, sleep, kill, cat, chmod, grep, tr inside each target
 

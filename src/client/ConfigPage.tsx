@@ -6,7 +6,7 @@
  */
 
 import { useEffect, useState } from 'react'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { PluginConfigViewProps } from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import { getStatus, validateWslPath, type KeepAliveStatus } from './transport.ts'
 import { en, type KeepAliveKey } from './i18n.ts'
