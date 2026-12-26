@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.eng.md)
 
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+
 > [!IMPORTANT]
 > **Unofficial third-party project.** This project is not an official DeepSeek product, and is not developed, published, or endorsed by DeepSeek.
 > DeepSeek, DeepSeek Harness, dsh, and related names belong to their respective owners.
@@ -46,7 +48,7 @@ Adds one compact switch below the balance card in the DSH Web sidebar to start o
 
 ## Requirements
 
-- DSH >= 0.3.0-rc.1 < 0.4.0
+- DSH >= 0.4.0-rc.1 < 0.5.0
 - Node.js ^24.22.3 or >= 26.13.1
 - WSL host: a WSL environment where wsl.exe can run; Windows host: DSH runs on native Node and can invoke wsl.exe
 - POSIX sh, sleep, kill, cat, chmod, grep, tr inside each target

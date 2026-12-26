@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.eng.md)
 
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+
 > [!IMPORTANT]
 > **非官方第三方项目。** 本项目不是 DeepSeek 官方产品，不由 DeepSeek 开发、发布或背书。
 > DeepSeek、DeepSeek Harness、dsh 及相关名称归其各自权利人所有。
@@ -43,7 +45,7 @@
 
 ## 要求
 
-- DSH >= 0.3.0-rc.1 < 0.4.0
+- DSH >= 0.4.0-rc.1 < 0.5.0
 - Node.js ^24.22.3 或 >= 26.13.1
 - WSL 宿主：能执行 wsl.exe 的 WSL 环境；Windows 宿主：以原生 Node 运行 DSH，并能调用 wsl.exe
 - 目标发行版有 POSIX sh、sleep、kill、cat、chmod、grep、tr
